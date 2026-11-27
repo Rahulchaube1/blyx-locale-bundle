@@ -1,0 +1,28 @@
+{
+  "name": "blyx-locale-bundle",
+  "displayName": "Locale Bundle for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Collect a declared number of translated segments and hold publication while segments remain.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/locale_bundle.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-locale-bundle.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

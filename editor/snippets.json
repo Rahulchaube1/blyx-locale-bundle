@@ -1,0 +1,27 @@
+{
+  "locale_bundle_start": {
+    "prefix": "locale_bundle_start",
+    "body": "locale_bundle_start()",
+    "description": "Locale Bundle \u00b7 Collect a declared number of translated segments and hold publication while segments remain."
+  },
+  "locale_bundle_step": {
+    "prefix": "locale_bundle_step",
+    "body": "locale_bundle_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Locale Bundle \u00b7 Collect a declared number of translated segments and hold publication while segments remain."
+  },
+  "locale_bundle_command": {
+    "prefix": "locale_bundle_command",
+    "body": "locale_bundle_command(${1:snapshot})",
+    "description": "Locale Bundle \u00b7 Collect a declared number of translated segments and hold publication while segments remain."
+  },
+  "locale_bundle_replay": {
+    "prefix": "locale_bundle_replay",
+    "body": "locale_bundle_replay(${1:events}, ${2:values})",
+    "description": "Locale Bundle \u00b7 Collect a declared number of translated segments and hold publication while segments remain."
+  },
+  "Import locale_bundle": {
+    "prefix": "use_locale_bundle",
+    "body": "use vendor::locale_bundle::locale_bundle;",
+    "description": "Import the installed Locale Bundle module"
+  }
+}
