@@ -2,7 +2,7 @@
   "name": "blyx-locale-bundle",
   "displayName": "Locale Bundle for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Collect a declared number of translated segments and hold publication while segments remain.",
   "license": "MIT",
   "engines": {

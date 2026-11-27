@@ -2,7 +2,9 @@
 
 Collect a declared number of translated segments and hold publication while segments remain.
 
-Publishing and collaboration · framework · 0.1.1
+Publishing and collaboration · framework · 0.1.2
+
+Framework bird: Lilac-breasted roller.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- declare 4 deliver 1 deliver 3 publish 0
 ## Try the published project
 
 ```sh
-nest demo locale_bundle@0.1.1
+nest demo locale_bundle@0.1.2
 blyxc native-run locale_bundle-demo/main.blyx
 ```
 
-Install with `nest add locale_bundle@0.1.1` and import `vendor::locale_bundle::locale_bundle`.
+Install with `nest add locale_bundle@0.1.2` and import `vendor::locale_bundle::locale_bundle`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
