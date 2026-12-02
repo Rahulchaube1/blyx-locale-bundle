@@ -1,0 +1,56 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use locale_bundle;
+
+pub fn locale_bundle_verify_install() -> i64 {
+    let mut state = locale_bundle_start();
+    state = locale_bundle_step(state, "declare", 4.0);
+    if (locale_bundle_command(state)) != "request_segments" { return 1; }
+    state = locale_bundle_step(state, "deliver", 1.0);
+    if (locale_bundle_command(state)) != "accept_partial" { return 2; }
+    state = locale_bundle_step(state, "deliver", 4.0);
+    if (locale_bundle_command(state)) != "reject" { return 3; }
+    state = locale_bundle_step(state, "deliver", 3.0);
+    if (locale_bundle_command(state)) != "seal_bundle" { return 4; }
+    state = locale_bundle_step(state, "publish", 0.0);
+    if (locale_bundle_command(state)) != "expose_bundle" { return 5; }
+    if (len(locale_bundle_step([], "bad", 0.0))) != 0 { return 6; }
+    if (locale_bundle_command(locale_bundle_step(locale_bundle_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(locale_bundle_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "declare");
+    events = args_push(events, "deliver");
+    events = args_push(events, "deliver");
+    events = args_push(events, "publish");
+    if (locale_bundle_command(locale_bundle_replay(events, [4, 1, 3, 0]))) != "expose_bundle" { return 9; }
+    let branch_0 = locale_bundle_step([0, 0, 0], "declare", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && locale_bundle_command(branch_0) == "request_segments") != true { return 10; }
+    let branch_1 = locale_bundle_step([1, 2, 0], "deliver", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && locale_bundle_command(branch_1) == "accept_partial") != true { return 11; }
+    let branch_2 = locale_bundle_step([1, 0, 0], "deliver", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && locale_bundle_command(branch_2) == "seal_bundle") != true { return 12; }
+    let branch_3 = locale_bundle_step([2, 0, 0], "reopen", 1.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && locale_bundle_command(branch_3) == "request_segments") != true { return 13; }
+    let branch_4 = locale_bundle_step([2, 0, 0], "publish", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && locale_bundle_command(branch_4) == "expose_bundle") != true { return 14; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn locale_bundle_check_name(code: i64) -> str {
+    if code == 1 { return "declare 4.0: request_segments"; }
+    if code == 2 { return "deliver 1.0: accept_partial"; }
+    if code == 3 { return "deliver 4.0: reject"; }
+    if code == 4 { return "deliver 3.0: seal_bundle"; }
+    if code == 5 { return "publish 0.0: expose_bundle"; }
+    if code == 6 { return "len(locale_bundle_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "locale_bundle_command(locale_bundle_step(locale_bundle_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(locale_bundle_replay(args_new(), [1]))"; }
+    if code == 9 { return "locale_bundle_command(locale_bundle_replay(events, [4, 1, 3, 0]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && locale_bundle_command(branch_0) == \"request_segments\""; }
+    if code == 11 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && locale_bundle_command(branch_1) == \"accept_partial\""; }
+    if code == 12 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && locale_bundle_command(branch_2) == \"seal_bundle\""; }
+    if code == 13 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && locale_bundle_command(branch_3) == \"request_segments\""; }
+    if code == 14 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && locale_bundle_command(branch_4) == \"expose_bundle\""; }
+    ""
+}

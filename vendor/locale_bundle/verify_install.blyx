@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = locale_bundle_verify_install();
+    if failed != 0 {
+        stderr_line("locale_bundle: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(locale_bundle_check_name(failed));
+        process_exit(1);
+    }
+    println!("locale_bundle: installation checks passed");
+}
